@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elenilde's Clothes</title>
-<meta name="claude:search" content="Loja virtual em formato de catálogo de roupas e itens: camisetas masculinas, calças, shorts, vestido, sutiãs, meias, calcinhas e toalhas. Abre com um carrossel de destaques com fotos grandes. A cliente busca, filtra por categoria, tamanho e preço, vê as fotos de cada peça e monta uma sacola que é enviada como pedido pelo WhatsApp. Visual limpo em branco, preto e terracota, pensado para celular, no estilo de vitrines de moda.">
+<meta name="claude:search" content="Loja virtual em formato de catálogo de roupas e itens: camisetas masculinas, calças, shorts, vestido, sutiãs, meias, calcinhas e toalhas. Abre com um carrossel de destaques com fotos grandes. A cliente busca, filtra por categoria, tamanho e preço, vê as fotos de cada peça e monta uma sacola, escolhe entrega com frete por região ou retirada, e envia o pedido pronto pelo WhatsApp. Visual limpo em branco, preto e terracota, pensado para celular, no estilo de vitrines de moda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -207,8 +207,8 @@ footer a{color:var(--ink)}
   <h2>Como comprar</h2>
   <div class="steps">
    <div><b><i>1</i>Escolha as peças</b><p>Toque no produto para ver as fotos, o tamanho e o tecido. Adicione o que gostar à sacola.</p></div>
-   <div><b><i>2</i>Envie pelo WhatsApp</b><p>Na sacola, toque em “Enviar pedido”. A mensagem já vai pronta com códigos, tamanhos e preços.</p></div>
-   <div><b><i>3</i>Combine o resto</b><p>Pagamento, entrega ou retirada são combinados direto na conversa com a loja.</p></div>
+   <div><b><i>2</i>Envie pelo WhatsApp</b><p>Na sacola, escolha entrega ou retirada e toque em “Enviar pedido”. A mensagem já vai pronta com peças, frete e total.</p></div>
+   <div><b><i>3</i>Entrega ou retirada</b><p>Em Águas Lindas o frete sai a partir de R$ 10 e já aparece no total. Entorno e Brasília (Uber moto) são combinados na conversa.</p></div>
   </div>
  </div>
 </section>
@@ -255,31 +255,91 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #bag .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
 #bag .hd h3{font-size:22px}
 #bag .hd button{width:44px;height:44px;border:0;background:none;font-size:22px}
-#bagList{flex:1;overflow:auto;padding:8px 18px}
+#bag .body{flex:1;overflow:auto;padding:4px 18px 18px}
+.ck{margin-top:18px;display:grid;gap:14px}
+.ck h4{margin:0;font-size:17px;font-weight:500}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:4px;border-radius:14px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:grid;place-items:center;height:44px;border-radius:10px;font-weight:500;cursor:pointer}
+.seg input:checked+span{background:var(--card);box-shadow:0 1px 4px #0002}
+.seg input:focus-visible+span{outline:2px solid var(--acc)}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.fld small{font-size:13px}
+.fld input,.fld select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--card);color:var(--ink);width:100%}
+#entBox{display:grid;gap:14px}
+.prev summary{cursor:pointer;color:var(--acc);font-size:14px;min-height:44px;display:flex;align-items:center}
+.prev pre{white-space:pre-wrap;font:14px/1.5 Jost,system-ui,sans-serif;background:var(--soft);padding:14px;border-radius:12px;margin:4px 0 0}
+.sum{display:grid;gap:4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .t{font-size:19px;font-weight:600;padding-top:6px;border-top:1px solid var(--line);margin-top:4px}
+.sum .t b{font-weight:600}
+.sum em{font-style:normal;color:var(--acc)}
 .it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .it img{width:64px;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
 .it b{font-weight:500;font-size:15px;display:block;line-height:1.3}
 .it span{font-size:13px;color:var(--mute)}
-.it button{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline}
-#bag .ft{padding:16px 18px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
-.tot{display:flex;justify-content:space-between;font-size:18px}
-.tot b{font-weight:600}
+.it button{min-width:44px;padding:0 4px;height:44px;border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline}
+#bag .ft{padding:14px 18px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px;background:var(--bg)}
+.mbar{display:none}
+@media(max-width:760px){
+ #bag{width:100vw;max-width:100vw}
+ .fab{display:none}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .mbar .btn{flex:1;min-height:50px;padding:0 14px;font-size:15px}
+ .mbar .btn svg{width:20px;height:20px}
+ .mbar .bagb{flex:0 0 auto;background:transparent;color:var(--ink)}
+ body{padding-bottom:76px}
+ footer{padding-bottom:30px}
+ .toast{bottom:92px}
+ #prod .det{padding-bottom:0}
+ #prod .acts{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(16px + env(safe-area-inset-bottom));margin:0 -18px;padding-inline:18px;border-top:1px solid var(--line)}
+ .card h3{font-size:14px}
+ .price{font-size:16px}
+}
 #searchDlg{width:min(640px,100vw);margin:0 auto auto;border-radius:0 0 18px 18px;padding:16px}
 #searchDlg input{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font-size:17px;background:var(--card)}
 .toast{position:fixed;left:50%;bottom:84px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
-<a class="btn wa fab" id="fab" href="https://wa.me/5561996102302" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Pedir pelo WhatsApp</span></a>
+<a class="btn wa fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Pedir pelo WhatsApp</span></a>
+
+<nav class="mbar" aria-label="Atalhos">
+ <button class="btn ghost bagb" id="mBag" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="mBagTxt">Sacola</span></button>
+ <a class="btn wa" id="mWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Pedir pelo WhatsApp</span></a>
+</nav>
 
 <dialog id="prod" aria-label="Detalhes do produto"></dialog>
 
 <dialog id="bag" aria-label="Sacola">
  <div class="hd"><h3>Sua sacola</h3><button id="closeBag" aria-label="Fechar">×</button></div>
- <div id="bagList"></div>
+ <div class="body">
+  <div id="bagList"></div>
+  <form id="ck" class="ck" hidden>
+   <h4>Como quer receber?</h4>
+   <div class="seg" role="radiogroup" aria-label="Entrega ou retirada">
+    <label><input type="radio" name="modo" id="mEnt" value="entrega" checked><span>Entrega</span></label>
+    <label><input type="radio" name="modo" id="mRet" value="retirada"><span>Retirada</span></label>
+   </div>
+   <div id="entBox">
+    <label class="fld">Região
+     <select id="regiao"></select>
+    </label>
+    <label class="fld">Bairro, setor ou quadra
+     <input id="bairro" autocomplete="address-level3" placeholder="Ex.: Setor 7, quadra 12">
+    </label>
+   </div>
+   <p class="note" id="retNote" hidden>Retirada em Águas Lindas de Goiás. O local e o horário são combinados pelo WhatsApp.</p>
+   <label class="fld"><span>Seu nome <small>(opcional)</small></span>
+    <input id="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+   </label>
+   <details class="prev"><summary>Ver mensagem que será enviada</summary><pre id="msgPrev"></pre></details>
+  </form>
+ </div>
  <div class="ft">
-  <div class="tot"><span>Total</span><b id="bagTotal">R$ 0</b></div>
+  <div class="sum" id="sum"></div>
   <a class="btn wa" id="sendBag" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
-  <span class="note">Pagamento e entrega são combinados na conversa.</span>
+  <span class="note">O pagamento é combinado na conversa.</span>
  </div>
 </dialog>
 
@@ -380,11 +440,18 @@ $('searchDlg').addEventListener('click', e => { if (e.target === $('searchDlg'))
 
 // produto
 let cur = null, curSize = '';
-function waLink(lines) {
-  const txt = `Olá! Vi o catálogo da ${LOJA} e quero fazer um pedido:\n\n${lines.join('\n')}`;
-  return `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
-}
+const waText = txt => `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
 const linha = (p, tam) => `• ${p.id} – ${p.nome} – ${p.tams.length ? 'tam. ' + (tam || p.tam) : p.tam} – ${brl(p.preco)}${p.unid ? ' (' + p.unid + ')' : ''}`;
+const MSG_DUVIDA = `Olá! Vim pelo site da ${LOJA} e gostaria de tirar uma dúvida.`;
+
+// frete por região (valores definidos pela loja)
+const REGIOES = [
+  {id:'al-setor7', g:'Águas Lindas de Goiás', curto:'Setor 7 / perto do Hospital', nome:'Águas Lindas – Setor 7 / perto do Hospital', frete:10},
+  {id:'al-outros', g:'Águas Lindas de Goiás', curto:'Outros setores', nome:'Águas Lindas – outros setores', frete:15},
+  {id:'entorno', g:'Entorno e Brasília', curto:'Outras cidades do Entorno', nome:'Outras cidades do Entorno', frete:null},
+  {id:'brasilia', g:'Entorno e Brasília', curto:'Brasília / DF (Uber moto)', nome:'Brasília / DF (Uber moto)', frete:null}
+];
+$('regiao').innerHTML = '<option value="">Escolha sua região</option>' + [...new Set(REGIOES.map(r => r.g))].map(g => `<optgroup label="${g}">${REGIOES.filter(r => r.g === g).map(r => `<option value="${r.id}">${r.curto} — ${r.frete == null ? 'a combinar' : brl(r.frete)}</option>`).join('')}</optgroup>`).join('');
 
 function openProd(id) {
   const p = byId[id]; if (!p) return;
@@ -402,7 +469,7 @@ function openProd(id) {
     <dl><dt>Cor</dt><dd>${esc(p.cor)}</dd><dt>${p.tams.length ? 'Tamanho' : 'Medidas'}</dt><dd>${esc(p.tam)}</dd><dt>Tecido</dt><dd>${esc(p.tecido)}</dd></dl>
     <p>${esc(p.desc.replace(/\.?$/, '.'))}</p>
     <div class="acts">
-     <a class="btn wa" id="buyNow" href="${waLink([linha(p, curSize)])}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+     <button class="btn wa" id="buyNow">Pedir pelo WhatsApp</button>
      <button class="btn ghost" id="addNow">Adicionar à sacola</button>
      ${p.pend ? '' : '<span class="note">A primeira foto é ilustrativa, em modelo. As outras mostram a peça real.</span>'}
     </div>
@@ -423,11 +490,14 @@ $('prod').addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) return go(curIdx() + Number(g.dataset.go));
   const d = e.target.closest('[data-dot]'); if (d) return go(Number(d.dataset.dot));
   const s = e.target.closest('[data-size]');
-  if (s) { curSize = s.dataset.size; document.querySelectorAll('#sizes button').forEach(b => b.setAttribute('aria-pressed', b === s)); $('buyNow').href = waLink([linha(cur, curSize)]); return; }
-  if (e.target.closest('#buyNow') && cur.tams.length > 1 && !curSize) { e.preventDefault(); toast('Escolha o tamanho primeiro'); return; }
-  if (e.target.closest('#addNow')) {
+  if (s) { curSize = s.dataset.size; document.querySelectorAll('#sizes button').forEach(b => b.setAttribute('aria-pressed', b === s)); return; }
+  const buy = e.target.closest('#buyNow'), add = e.target.closest('#addNow');
+  if (buy || add) {
     if (cur.tams.length > 1 && !curSize) return toast('Escolha o tamanho primeiro');
-    addToBag(cur.id, curSize); $('prod').close();
+    if (!bag.some(i => i.id === cur.id && i.tam === curSize)) addToBag(cur.id, curSize, !!buy);
+    else if (add) toast('Essa peça já está na sacola');
+    $('prod').close();
+    if (buy) openBag();
   }
 });
 $('prod').addEventListener('keydown', e => { if (!cur || cur.imgs.length < 2) return; if (e.key === 'ArrowRight') go(curIdx()+1); if (e.key === 'ArrowLeft') go(curIdx()-1); });
@@ -442,27 +512,77 @@ $('grid').addEventListener('click', e => {
 // sacola
 let tt;
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
-function addToBag(id, tam) {
+function addToBag(id, tam, quiet) {
   if (bag.some(i => i.id === id && i.tam === tam)) { toast('Essa peça já está na sacola'); return; }
-  bag.push({id, tam}); saveBag(); renderBag(); toast('Adicionado à sacola');
+  bag.push({id, tam}); saveBag(); renderBag(); if (!quiet) toast('Adicionado à sacola');
+}
+
+// dados de entrega (lembrados neste aparelho)
+let ck = {modo:'entrega', regiao:'', bairro:'', nome:''};
+try { Object.assign(ck, JSON.parse(localStorage.getItem('ec-entrega') || '{}')); } catch(e) {}
+$('mRet').checked = ck.modo === 'retirada'; $('mEnt').checked = ck.modo !== 'retirada';
+$('regiao').value = ck.regiao; $('bairro').value = ck.bairro; $('nome').value = ck.nome;
+
+function pedido() {
+  const sub = bag.reduce((s,i) => s + byId[i.id].preco, 0);
+  const reg = REGIOES.find(r => r.id === ck.regiao);
+  const ent = ck.modo === 'entrega';
+  const frete = ent && reg ? reg.frete : 0;
+  const combinar = ent && reg && reg.frete == null;
+  const total = sub + (frete || 0);
+  return {sub, reg, ent, frete, combinar, total};
+}
+function mensagem() {
+  const o = pedido();
+  const L = [`Olá! Vim pelo site da ${LOJA} e quero fazer um pedido.`, '', '*Peças:*', ...bag.map(i => linha(byId[i.id], i.tam)), '', `Subtotal: ${brl(o.sub)}`];
+  if (o.ent) {
+    L.push(`*Entrega:* ${o.reg ? o.reg.nome : 'região a informar'}`);
+    if (ck.bairro.trim()) L.push(`Bairro/setor: ${ck.bairro.trim()}`);
+    L.push(`Frete: ${!o.reg ? 'a calcular' : o.combinar ? 'a combinar' : brl(o.frete)}`);
+  } else {
+    L.push('*Retirada* em Águas Lindas de Goiás (local e horário a combinar)');
+  }
+  L.push(`*Total: ${brl(o.total)}${o.combinar || (o.ent && !o.reg) ? ' + frete' : ''}*`);
+  if (ck.nome.trim()) L.push('', `Nome: ${ck.nome.trim()}`);
+  L.push('', 'Como posso fazer o pagamento?');
+  return L.join('\n');
 }
 function renderBag() {
-  $('bagCount').textContent = bag.length || '';
-  const total = bag.reduce((s,i) => s + byId[i.id].preco, 0);
-  $('bagTotal').textContent = brl(total);
-  $('bagList').innerHTML = bag.length ? bag.map((i,k) => { const p = byId[i.id]; return `<div class="it"><img src="${p.imgs[0]}" alt=""><div><b>${esc(p.nome)}</b><span>${p.id} · ${p.tams.length ? 'Tam. ' + esc(i.tam || p.tam) : esc(p.tam)} · ${brl(p.preco)}</span></div><button data-rm="${k}">Remover</button></div>`; }).join('')
-    : '<div class="empty">Sua sacola está vazia.</div>';
-  const lines = bag.map(i => linha(byId[i.id], i.tam));
-  $('sendBag').href = bag.length ? waLink([...lines, '', 'Total: ' + brl(total)]) : '#';
-  $('sendBag').setAttribute('aria-disabled', !bag.length);
-  $('sendBag').style.opacity = bag.length ? 1 : .45;
+  const n = bag.length, o = pedido();
+  $('bagCount').textContent = n || '';
+  $('mBagTxt').textContent = n ? `${n} · ${brl(o.sub)}` : 'Sacola';
+  $('bagList').innerHTML = n ? bag.map((i,k) => { const p = byId[i.id]; return `<div class="it"><img src="${p.imgs[0]}" alt=""><div><b>${esc(p.nome)}</b><span>${p.id} · ${p.tams.length ? 'Tam. ' + esc(i.tam || p.tam) : esc(p.tam)} · ${brl(p.preco)}</span></div><button data-rm="${k}">Remover</button></div>`; }).join('')
+    : '<div class="empty">Sua sacola está vazia.<br>Toque em uma peça para adicionar.</div>';
+  $('ck').hidden = !n;
+  $('entBox').hidden = !o.ent; $('retNote').hidden = o.ent;
+  const fr = !o.ent ? 'Grátis (retirada)' : !o.reg ? '<em>Escolha a região</em>' : o.combinar ? 'A combinar' : brl(o.frete);
+  $('sum').innerHTML = n ? `<div><span>Subtotal</span><span>${brl(o.sub)}</span></div><div><span>Frete</span><span>${fr}</span></div><div class="t"><span>Total</span><b>${brl(o.total)}${o.combinar || (o.ent && !o.reg) ? ' + frete' : ''}</b></div>` : '';
+  $('msgPrev').textContent = n ? mensagem() : '';
+  $('sendBag').href = n ? waText(mensagem()) : '#';
+  $('sendBag').setAttribute('aria-disabled', !n);
+  $('sendBag').style.opacity = n ? 1 : .45;
 }
-$('openBag').addEventListener('click', () => { renderBag(); $('bag').showModal(); });
+function openBag() { renderBag(); $('bag').showModal(); }
+$('ck').addEventListener('input', () => {
+  ck = {modo: $('mRet').checked ? 'retirada' : 'entrega', regiao: $('regiao').value, bairro: $('bairro').value, nome: $('nome').value};
+  try { localStorage.setItem('ec-entrega', JSON.stringify(ck)); } catch(e) {}
+  renderBag();
+});
+$('ck').addEventListener('submit', e => e.preventDefault());
+$('openBag').addEventListener('click', openBag);
+$('mBag').addEventListener('click', openBag);
 $('closeBag').addEventListener('click', () => $('bag').close());
 $('bag').addEventListener('click', e => {
   if (e.target === $('bag')) return $('bag').close();
   const r = e.target.closest('[data-rm]'); if (r) { bag.splice(Number(r.dataset.rm), 1); saveBag(); renderBag(); }
-  if (e.target.closest('#sendBag') && !bag.length) e.preventDefault();
+  const s = e.target.closest('#sendBag');
+  if (s && !bag.length) return e.preventDefault();
+  if (s && ck.modo === 'entrega' && !ck.regiao) { e.preventDefault(); toast('Escolha a região de entrega'); $('regiao').focus(); }
+});
+// botões gerais de WhatsApp: com sacola cheia, abrem o pedido; vazia, abrem conversa
+['fab','mWa'].forEach(id => {
+  $(id).href = waText(MSG_DUVIDA);
+  $(id).addEventListener('click', e => { if (bag.length) { e.preventDefault(); openBag(); } });
 });
 
 function fromHash() { const h = location.hash; if (h.startsWith('#p') && byId[h.slice(2)]) openProd(h.slice(2)); }

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elenilde's Clothes</title>
+<meta name="claude:search" content="Loja virtual em formato de catálogo de roupas e itens: camisetas masculinas, calças, shorts, vestido, sutiãs, meias, calcinhas e toalhas. Abre com um carrossel de destaques com fotos grandes. A cliente busca, filtra por categoria, tamanho e preço, vê as fotos de cada peça e monta uma sacola que é enviada como pedido pelo WhatsApp. Visual limpo em branco, preto e terracota, pensado para celular, no estilo de vitrines de moda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#131211);--soft:light-dark(#f1ede7,#1e1c1a);--ink:light-dark(#171513,#f1ede8);--mute:light-dark(#6b645c,#a8a098);--line:light-dark(#e3ddd4,#2e2b28);--acc:light-dark(#b4532a,#e07a4c);--accink:#fff;--card:light-dark(#fff,#1a1917);--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+img{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{font-size:22px;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
+.logo span{color:var(--acc)}
+header nav{display:flex;gap:22px}
+header nav a{color:var(--ink);text-decoration:none;font-size:15px}
+@media(max-width:760px){header nav{display:none}}
+.icon{width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;position:relative}
+.icon:hover{background:var(--soft)}
+.icon svg{width:22px;height:22px}
+#bagCount{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 4px}
+#bagCount:empty{display:none}
+</style>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#inicio">Elenilde's <span>Clothes</span></a>
+  <nav><a href="#categorias">Categorias</a><a href="#catalogo">Catálogo</a><a href="#como-comprar">Como comprar</a></nav>
+  <button class="icon" id="openSearch" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon" id="openBag" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bagCount"></span></button>
+ </div>
+</header>
+
+<style>
+.hero{position:relative;background:#171513}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--sb);color:var(--sf);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center;gap:28px;padding:40px max(80px,calc((100vw - 1240px)/2)) 56px}
+.slide h2{font-size:clamp(34px,5.2vw,58px);letter-spacing:-.02em}
+.slide p{font-size:17px;opacity:.85;margin:16px 0 14px;max-width:26em}
+.slide .pr{display:block;font-size:22px;font-weight:600;margin-bottom:22px}
+.sbtn{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--sf);color:var(--sb);font-weight:500;font-size:16px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:#fff;max-height:560px}
+.hnav{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:0;background:#fffe;color:#171513;font-size:24px;display:grid;place-items:center;box-shadow:0 2px 10px #0002}
+.hnav.p{left:12px}.hnav.n{right:12px}
+.hdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:4px}
+.hdots button{width:30px;height:30px;border:0;background:none;padding:0;display:grid;place-items:center}
+.hdots button::after{content:"";width:22px;height:4px;border-radius:2px;background:#fff8;box-shadow:0 0 0 1px #0002}
+.hdots button[aria-current=true]::after{background:#fff}
+@media(max-width:760px){
+ .slide{grid-template-columns:minmax(0,1fr);padding:0 0 52px;gap:0;align-content:start}
+ .pics{order:-1;grid-template-columns:minmax(0,1fr)}
+ .pics img{border-radius:0;aspect-ratio:4/5;max-height:62vh}
+ .pics img+img{display:none}
+ .txt{padding:20px 18px 0}
+ .slide p{margin:8px 0 8px;font-size:16px}
+ .slide .pr{margin-bottom:14px}
+ .hnav{top:31vh}
+}
+</style>
+<section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques">
+ <div class="track" id="track">
+  <article class="slide" style="--sb:#b4532a;--sf:#fff" aria-roledescription="slide" aria-label="1 de 5">
+   <div class="txt">
+    <h2>Jeans feminino</h2><p>Calças skinny de cintura alta, do 38 ao 42.</p><b class="pr">R$ 80</b>
+    <button class="sbtn" data-cat="calcas">Ver calças</button>
+   </div>
+   <div class="pics"><img src="img/011-calca-jeans-feminina-escura-skinny-modelo.webp" alt="Jeans feminino" ><img src="img/022-calca-jeans-feminina-media-cinto-bege-modelo.webp" alt="" ></div>
+  </article>
+  <article class="slide" style="--sb:#171513;--sf:#fff" aria-roledescription="slide" aria-label="2 de 5">
+   <div class="txt">
+    <h2>Camisetas masculinas</h2><p>Lisas e estampadas, 100% algodão ou algodão.</p><b class="pr">A partir de R$ 55</b>
+    <button class="sbtn" data-cat="camisetas">Ver camisetas</button>
+   </div>
+   <div class="pics"><img src="img/009-camiseta-verde-dior-cookie-modelo.webp" alt="Camisetas masculinas" loading="lazy"><img src="img/007-camiseta-vermelha-moschino-urso-modelo.webp" alt="" loading="lazy"></div>
+  </article>
+  <article class="slide" style="--sb:#e8dfd3;--sf:#171513" aria-roledescription="slide" aria-label="3 de 5">
+   <div class="txt">
+    <h2>Vestido marrom drapeado</h2><p>Midi justo, alças de amarrar e faixa bordada na cintura. Tamanho M.</p><b class="pr">R$ 65</b>
+    <button class="sbtn" data-open="028">Ver vestido</button>
+   </div>
+   <div class="pics"><img src="img/028-vestido-marrom-drapeado-modelo.webp" alt="Vestido marrom drapeado" loading="lazy"><img src="img/028-vestido-marrom-drapeado-fundo-branco.webp" alt="" loading="lazy"></div>
+  </article>
+  <article class="slide" style="--sb:#dcc4b9;--sf:#171513" aria-roledescription="slide" aria-label="4 de 5">
+   <div class="txt">
+    <h2>Lingerie de renda</h2><p>Sutiãs com bojo e kit com 5 calcinhas, uma de cada cor.</p><b class="pr">Sutiã R$ 40 · Kit R$ 60</b>
+    <button class="sbtn" data-cat="sutias">Ver sutiãs</button>
+   </div>
+   <div class="pics"><img src="img/030-sutia-azul-claro-renda-modelo.webp" alt="Lingerie de renda" loading="lazy"><img src="img/032-sutia-preto-renda-modelo.webp" alt="" loading="lazy"></div>
+  </article>
+  <article class="slide" style="--sb:#3d3a36;--sf:#fff" aria-roledescription="slide" aria-label="5 de 5">
+   <div class="txt">
+    <h2>Toalhas felpudas</h2><p>Algodão, 85 cm x 1,50 m. Bege ou cinza.</p><b class="pr">R$ 100</b>
+    <button class="sbtn" data-cat="toalhas">Ver toalhas</button>
+   </div>
+   <div class="pics"><img src="img/040-toalha-bege-apresentacao.webp" alt="Toalhas felpudas" loading="lazy"><img src="img/041-toalha-cinza-apresentacao.webp" alt="" loading="lazy"></div>
+  </article>
+ </div>
+ <button class="hnav p" id="hPrev" aria-label="Destaque anterior">‹</button>
+ <button class="hnav n" id="hNext" aria-label="Próximo destaque">›</button>
+ <div class="hdots" id="hdots"><button data-h="0" aria-label="Destaque 1" aria-current="true"></button><button data-h="1" aria-label="Destaque 2" aria-current="false"></button><button data-h="2" aria-label="Destaque 3" aria-current="false"></button><button data-h="3" aria-label="Destaque 4" aria-current="false"></button><button data-h="4" aria-label="Destaque 5" aria-current="false"></button></div>
+</section>
+
+<style>
+.sec{padding:44px 0 8px}
+.sec h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.01em;margin-bottom:18px}
+.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.cats button{border:0;background:none;padding:0;text-align:left}
+.cats img{aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:12px;background:var(--card);transition:transform .25s}
+.cats button:hover img{transform:scale(1.02)}
+.cats b{display:block;font-weight:500;margin-top:8px;font-size:15px}
+.cats small{color:var(--mute);font-size:13px}
+@media(max-width:1000px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px}.cats button{flex:0 0 36%;scroll-snap-align:start}}
+</style>
+<section class="sec" id="categorias">
+ <div class="wrap">
+  <h2>Categorias</h2>
+  <div class="cats" id="cats"></div>
+ </div>
+</section>
+
+<style>
+.bar{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.bar input,.bar select{width:100%;height:46px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chips button{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;margin:4px 0 14px}
+.meta button{border:0;background:none;color:var(--acc);text-decoration:underline;font-size:14px;min-height:44px}
+@media(max-width:760px){.bar{grid-template-columns:repeat(3,minmax(0,1fr))}.bar #q{grid-column:1/-1}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}}
+.card{display:flex;flex-direction:column}
+.card .ph{position:relative;border:0;padding:0;background:var(--card);border-radius:12px;overflow:hidden;aspect-ratio:3/4}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.card .ph img+img{opacity:0}
+@media(hover:hover){.card .ph:hover img+img{opacity:1}}
+.tag{position:absolute;left:8px;top:8px;background:var(--bg);color:var(--ink);font-size:12px;padding:3px 9px;border-radius:999px}
+.card h3{font-size:15px;font-weight:500;line-height:1.3;margin:10px 0 2px}
+.card .info{font-size:13px;color:var(--mute)}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.price{font-weight:600;font-size:17px}
+.price small{font-weight:400;font-size:12px;color:var(--mute);display:block;line-height:1.2}
+.add{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--ink);background:transparent;display:grid;place-items:center}
+.add:hover{background:var(--ink);color:var(--bg)}
+.add svg{width:20px;height:20px}
+.empty{padding:50px 0;text-align:center;color:var(--mute)}
+</style>
+<section class="sec" id="catalogo">
+ <div class="wrap">
+  <h2>Catálogo</h2>
+  <div class="bar">
+   <input id="q" type="search" placeholder="Buscar peça, cor ou código" aria-label="Buscar">
+   <select id="fTam" aria-label="Tamanho"></select>
+   <select id="fPreco" aria-label="Preço">
+    <option value="">Preço</option><option value="0-50">Até R$ 50</option><option value="51-80">R$ 51 a R$ 80</option><option value="81-999">Acima de R$ 80</option>
+   </select>
+   <select id="fOrd" aria-label="Ordenar">
+    <option value="">Ordenar</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option>
+   </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="meta"><span id="count"></span><button id="clear" hidden>Limpar filtros</button></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<style>
+.how{background:var(--ink);color:var(--bg);margin-top:56px}
+.how .wrap{padding-top:48px;padding-bottom:52px}
+.how h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps div{border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:16px}
+.steps b{display:block;font-size:19px;font-weight:500;margin-bottom:6px}
+.steps b i{font-style:normal;color:var(--acc);margin-right:8px}
+.steps p{margin:0;opacity:.78;font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+footer{padding:30px 0 100px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--ink)}
+</style>
+<section class="how" id="como-comprar">
+ <div class="wrap">
+  <h2>Como comprar</h2>
+  <div class="steps">
+   <div><b><i>1</i>Escolha as peças</b><p>Toque no produto para ver as fotos, o tamanho e o tecido. Adicione o que gostar à sacola.</p></div>
+   <div><b><i>2</i>Envie pelo WhatsApp</b><p>Na sacola, toque em “Enviar pedido”. A mensagem já vai pronta com códigos, tamanhos e preços.</p></div>
+   <div><b><i>3</i>Combine o resto</b><p>Pagamento, entrega ou retirada são combinados direto na conversa com a loja.</p></div>
+  </div>
+ </div>
+</section>
+<footer>
+ <div class="wrap">
+  <span>© Elenilde's Clothes · WhatsApp <a href="https://wa.me/5561996102302" target="_blank" rel="noopener">(61) 99610-2302</a></span>
+  <span>Fotos em modelo são ilustrativas; a foto da peça sozinha mostra a peça real.</span>
+ </div>
+</footer>
+
+<style>
+.fab{position:fixed;right:16px;bottom:16px;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.fab svg{width:22px;height:22px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-height:100dvh}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+#prod{width:min(960px,100vw);border-radius:18px}
+#prod .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gal{position:relative;background:var(--card)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;width:100%}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots button{width:28px;height:28px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:#0003}
+.dots button[aria-current=true]::after{background:var(--acc)}
+.nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:#fffd;color:#171513;display:grid;place-items:center}
+.nav.p{left:10px}.nav.n{right:10px}
+.det{padding:28px 26px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.det .code{color:var(--mute);font-size:13px}
+.det h3{font-size:clamp(24px,3vw,32px)}
+.det .price{font-size:26px}
+.det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.det dt{color:var(--mute)}.det dd{margin:0}
+.det p{margin:0;font-size:15px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:48px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.sizes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.det .acts{display:grid;gap:10px;margin-top:auto}
+.note{font-size:13px;color:var(--mute)}
+.x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;font-size:22px}
+@media(max-width:760px){#prod{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0}#prod .in{grid-template-columns:minmax(0,1fr)}.slides img{aspect-ratio:4/5}.det{padding:20px 18px 24px}}
+#bag{width:min(440px,100vw);height:100dvh;margin:0 0 0 auto;border-radius:0;display:none;flex-direction:column}
+#bag[open]{display:flex}
+#bag .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+#bag .hd h3{font-size:22px}
+#bag .hd button{width:44px;height:44px;border:0;background:none;font-size:22px}
+#bagList{flex:1;overflow:auto;padding:8px 18px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.it b{font-weight:500;font-size:15px;display:block;line-height:1.3}
+.it span{font-size:13px;color:var(--mute)}
+.it button{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline}
+#bag .ft{padding:16px 18px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-size:18px}
+.tot b{font-weight:600}
+#searchDlg{width:min(640px,100vw);margin:0 auto auto;border-radius:0 0 18px 18px;padding:16px}
+#searchDlg input{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font-size:17px;background:var(--card)}
+.toast{position:fixed;left:50%;bottom:84px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<a class="btn wa fab" id="fab" href="https://wa.me/5561996102302" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Pedir pelo WhatsApp</span></a>
+
+<dialog id="prod" aria-label="Detalhes do produto"></dialog>
+
+<dialog id="bag" aria-label="Sacola">
+ <div class="hd"><h3>Sua sacola</h3><button id="closeBag" aria-label="Fechar">×</button></div>
+ <div id="bagList"></div>
+ <div class="ft">
+  <div class="tot"><span>Total</span><b id="bagTotal">R$ 0</b></div>
+  <a class="btn wa" id="sendBag" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+  <span class="note">Pagamento e entrega são combinados na conversa.</span>
+ </div>
+</dialog>
+
+<dialog id="searchDlg" aria-label="Buscar">
+ <input id="q2" type="search" placeholder="O que você procura?" aria-label="Buscar produtos">
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const WA = '5561996102302';
+const LOJA = "Elenilde's Clothes";
+const CATS = [
+ {id:'camisetas',nome:'Camisetas masculinas',img:'img/010-camiseta-rosa-dudavi-modelo.webp'},
+ {id:'calcas',nome:'Calças',img:'img/011-calca-jeans-feminina-escura-skinny-modelo.webp'},
+ {id:'shorts',nome:'Shorts e bermuda',img:'img/027-short-jeans-feminino-escuro-desfiado-modelo.webp'},
+ {id:'vestido',nome:'Vestido',img:'img/028-vestido-marrom-drapeado-modelo.webp'},
+ {id:'sutias',nome:'Sutiãs',img:'img/030-sutia-azul-claro-renda-modelo.webp'},
+ {id:'meias',nome:'Meias',img:'img/034-kit-meias-femininas-modelo.webp'},
+ {id:'calcinhas',nome:'Calcinhas',img:'img/035-calcinha-vermelha-renda-fundo-branco.webp'},
+ {id:'toalhas',nome:'Toalhas',img:'img/040-toalha-bege-apresentacao.webp'}
+];
+const SIZE_ORDER = ['P','M','G','GG','36','38','40','42','44','46','48','35-40'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const byId = Object.fromEntries(PRODUTOS.map(p => [p.id, p]));
+const catName = id => CATS.find(c => c.id === id).nome;
+const st = {cat:'', q:'', tam:'', preco:'', ord:''};
+
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem('ec-sacola') || '[]').filter(i => byId[i.id]); } catch(e) {}
+const saveBag = () => { try { localStorage.setItem('ec-sacola', JSON.stringify(bag)); } catch(e) {} };
+
+const icoPlus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 11v6M9 14h6"/></svg>';
+const unidade = p => p.unid ? '<small>' + esc(p.unid) + '</small>' : '';
+
+$('cats').innerHTML = CATS.map(c => {
+  const n = PRODUTOS.filter(p => p.cat === c.id).length;
+  return `<button data-cat="${c.id}"><img src="${c.img}" alt="" loading="lazy"><b>${c.nome}</b><small>${n} ${n === 1 ? 'item' : 'itens'}</small></button>`;
+}).join('');
+
+$('chips').innerHTML = [{id:'',nome:'Tudo'}, ...CATS].map(c => `<button data-cat="${c.id}" aria-pressed="false">${c.nome}</button>`).join('');
+
+const allSizes = [...new Set(PRODUTOS.flatMap(p => p.tams))].sort((a,b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b));
+$('fTam').innerHTML = '<option value="">Tamanho</option>' + allSizes.map(s => `<option value="${s}">${s}</option>`).join('');
+
+function filtered() {
+  const q = norm(st.q.trim());
+  let list = PRODUTOS.filter(p => {
+    if (st.cat && p.cat !== st.cat) return false;
+    if (st.tam && !p.tams.includes(st.tam)) return false;
+    if (st.preco) { const [a,b] = st.preco.split('-').map(Number); if (p.preco < a || p.preco > b) return false; }
+    if (q && !norm([p.id, p.nome, p.cor, p.tam, p.tecido, p.desc, p.sub, catName(p.cat)].join(' ')).includes(q)) return false;
+    return true;
+  });
+  if (st.ord) list = [...list].sort((a,b) => st.ord === 'asc' ? a.preco - b.preco : b.preco - a.preco);
+  return list;
+}
+
+function card(p) {
+  const imgs = p.imgs.slice(0,2).map((s,i) => `<img src="${s}" alt="${i ? '' : esc(p.nome)}" loading="lazy">`).join('');
+  const tag = p.sub ? `<span class="tag">${p.sub}</span>` : '';
+  return `<article class="card">
+    <button class="ph" data-open="${p.id}" aria-label="Ver ${esc(p.nome)}">${imgs}${tag}</button>
+    <h3>${esc(p.nome)}</h3>
+    <div class="info">${esc(p.cor)} · ${p.tams.length ? 'Tam. ' + esc(p.tam) : esc(p.tam)}</div>
+    <div class="row"><div class="price">${brl(p.preco)}${unidade(p)}</div>
+    <button class="add" data-add="${p.id}" aria-label="Adicionar ${esc(p.nome)} à sacola">${icoPlus}</button></div>
+  </article>`;
+}
+
+function render() {
+  const list = filtered();
+  $('grid').innerHTML = list.length ? list.map(card).join('') : '<div class="empty" style="grid-column:1/-1">Nenhuma peça encontrada com esses filtros.</div>';
+  $('count').textContent = list.length + (list.length === 1 ? ' peça' : ' peças');
+  $('clear').hidden = !(st.cat || st.q || st.tam || st.preco || st.ord);
+  document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === st.cat));
+}
+
+function setCat(c) { st.cat = c; render(); }
+
+$('cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; setCat(b.dataset.cat); $('catalogo').scrollIntoView({behavior:'smooth'}); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) setCat(b.dataset.cat); });
+$('q').addEventListener('input', e => { st.q = e.target.value; render(); });
+$('fTam').addEventListener('change', e => { st.tam = e.target.value; render(); });
+$('fPreco').addEventListener('change', e => { st.preco = e.target.value; render(); });
+$('fOrd').addEventListener('change', e => { st.ord = e.target.value; render(); });
+$('clear').addEventListener('click', () => { Object.assign(st, {cat:'',q:'',tam:'',preco:'',ord:''}); $('q').value=''; $('fTam').value=''; $('fPreco').value=''; $('fOrd').value=''; render(); });
+
+// busca no topo
+$('openSearch').addEventListener('click', () => { $('q2').value = st.q; $('searchDlg').showModal(); $('q2').focus(); });
+$('q2').addEventListener('keydown', e => { if (e.key === 'Enter') { st.q = $('q').value = $('q2').value; render(); $('searchDlg').close(); $('catalogo').scrollIntoView({behavior:'smooth'}); } });
+$('searchDlg').addEventListener('click', e => { if (e.target === $('searchDlg')) $('searchDlg').close(); });
+
+// produto
+let cur = null, curSize = '';
+function waLink(lines) {
+  const txt = `Olá! Vi o catálogo da ${LOJA} e quero fazer um pedido:\n\n${lines.join('\n')}`;
+  return `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+}
+const linha = (p, tam) => `• ${p.id} – ${p.nome} – ${p.tams.length ? 'tam. ' + (tam || p.tam) : p.tam} – ${brl(p.preco)}${p.unid ? ' (' + p.unid + ')' : ''}`;
+
+function openProd(id) {
+  const p = byId[id]; if (!p) return;
+  cur = p; curSize = p.tams.length === 1 ? p.tams[0] : '';
+  const many = p.tams.length > 1;
+  $('prod').innerHTML = `<button class="x" id="xProd" aria-label="Fechar">×</button><div class="in">
+   <div class="gal"><div class="slides" id="slides">${p.imgs.map((s,i) => `<img src="${s}" alt="${esc(p.nome)} – foto ${i+1}">`).join('')}</div>
+    ${p.imgs.length > 1 ? `<button class="nav p" data-go="-1" aria-label="Foto anterior">‹</button><button class="nav n" data-go="1" aria-label="Próxima foto">›</button><div class="dots" id="dots">${p.imgs.map((_,i) => `<button data-dot="${i}" aria-label="Foto ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>` : ''}
+   </div>
+   <div class="det">
+    <span class="code">Código ${p.id} · ${catName(p.cat)}${p.sub ? ' ' + p.sub.toLowerCase() : ''}</span>
+    <h3>${esc(p.nome)}</h3>
+    <div class="price">${brl(p.preco)}${unidade(p)}</div>
+    ${many ? `<div><div class="note" style="margin-bottom:6px">Escolha o tamanho</div><div class="sizes" id="sizes">${p.tams.map(t => `<button data-size="${t}" aria-pressed="false">${t}</button>`).join('')}</div></div>` : ''}
+    <dl><dt>Cor</dt><dd>${esc(p.cor)}</dd><dt>${p.tams.length ? 'Tamanho' : 'Medidas'}</dt><dd>${esc(p.tam)}</dd><dt>Tecido</dt><dd>${esc(p.tecido)}</dd></dl>
+    <p>${esc(p.desc.replace(/\.?$/, '.'))}</p>
+    <div class="acts">
+     <a class="btn wa" id="buyNow" href="${waLink([linha(p, curSize)])}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+     <button class="btn ghost" id="addNow">Adicionar à sacola</button>
+     ${p.pend ? '' : '<span class="note">A primeira foto é ilustrativa, em modelo. As outras mostram a peça real.</span>'}
+    </div>
+   </div></div>`;
+  $('prod').showModal();
+  if (location.hash !== '#p' + p.id) history.replaceState(null, '', '#p' + p.id);
+  const sl = $('slides');
+  sl.addEventListener('scroll', () => {
+    const i = Math.round(sl.scrollLeft / sl.clientWidth);
+    document.querySelectorAll('#dots button').forEach((d,k) => d.setAttribute('aria-current', k === i));
+  }, {passive:true});
+}
+function go(i) { const sl = $('slides'); const n = cur.imgs.length; i = (i + n) % n; sl.scrollTo({left: i * sl.clientWidth, behavior:'smooth'}); }
+const curIdx = () => Math.round($('slides').scrollLeft / $('slides').clientWidth);
+
+$('prod').addEventListener('click', e => {
+  if (e.target === $('prod') || e.target.closest('#xProd')) return $('prod').close();
+  const g = e.target.closest('[data-go]'); if (g) return go(curIdx() + Number(g.dataset.go));
+  const d = e.target.closest('[data-dot]'); if (d) return go(Number(d.dataset.dot));
+  const s = e.target.closest('[data-size]');
+  if (s) { curSize = s.dataset.size; document.querySelectorAll('#sizes button').forEach(b => b.setAttribute('aria-pressed', b === s)); $('buyNow').href = waLink([linha(cur, curSize)]); return; }
+  if (e.target.closest('#buyNow') && cur.tams.length > 1 && !curSize) { e.preventDefault(); toast('Escolha o tamanho primeiro'); return; }
+  if (e.target.closest('#addNow')) {
+    if (cur.tams.length > 1 && !curSize) return toast('Escolha o tamanho primeiro');
+    addToBag(cur.id, curSize); $('prod').close();
+  }
+});
+$('prod').addEventListener('keydown', e => { if (!cur || cur.imgs.length < 2) return; if (e.key === 'ArrowRight') go(curIdx()+1); if (e.key === 'ArrowLeft') go(curIdx()-1); });
+$('prod').addEventListener('close', () => { if (location.hash.startsWith('#p')) history.replaceState(null, '', '#catalogo'); });
+
+$('grid').addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) return openProd(o.dataset.open);
+  const a = e.target.closest('[data-add]');
+  if (a) { const p = byId[a.dataset.add]; if (p.tams.length > 1) openProd(p.id); else addToBag(p.id, p.tams[0] || ''); }
+});
+
+// sacola
+let tt;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+function addToBag(id, tam) {
+  if (bag.some(i => i.id === id && i.tam === tam)) { toast('Essa peça já está na sacola'); return; }
+  bag.push({id, tam}); saveBag(); renderBag(); toast('Adicionado à sacola');
+}
+function renderBag() {
+  $('bagCount').textContent = bag.length || '';
+  const total = bag.reduce((s,i) => s + byId[i.id].preco, 0);
+  $('bagTotal').textContent = brl(total);
+  $('bagList').innerHTML = bag.length ? bag.map((i,k) => { const p = byId[i.id]; return `<div class="it"><img src="${p.imgs[0]}" alt=""><div><b>${esc(p.nome)}</b><span>${p.id} · ${p.tams.length ? 'Tam. ' + esc(i.tam || p.tam) : esc(p.tam)} · ${brl(p.preco)}</span></div><button data-rm="${k}">Remover</button></div>`; }).join('')
+    : '<div class="empty">Sua sacola está vazia.</div>';
+  const lines = bag.map(i => linha(byId[i.id], i.tam));
+  $('sendBag').href = bag.length ? waLink([...lines, '', 'Total: ' + brl(total)]) : '#';
+  $('sendBag').setAttribute('aria-disabled', !bag.length);
+  $('sendBag').style.opacity = bag.length ? 1 : .45;
+}
+$('openBag').addEventListener('click', () => { renderBag(); $('bag').showModal(); });
+$('closeBag').addEventListener('click', () => $('bag').close());
+$('bag').addEventListener('click', e => {
+  if (e.target === $('bag')) return $('bag').close();
+  const r = e.target.closest('[data-rm]'); if (r) { bag.splice(Number(r.dataset.rm), 1); saveBag(); renderBag(); }
+  if (e.target.closest('#sendBag') && !bag.length) e.preventDefault();
+});
+
+function fromHash() { const h = location.hash; if (h.startsWith('#p') && byId[h.slice(2)]) openProd(h.slice(2)); }
+addEventListener('hashchange', fromHash);
+
+addEventListener('claude:export', e => e.detail.setRows('#grid', PRODUTOS.map(p => ({'Código':p.id,'Produto':p.nome,'Categoria':catName(p.cat),'Cor':p.cor,'Tamanho':p.tam,'Tecido':p.tecido,'Preço':brl(p.preco) + (p.unid ? ' ' + p.unid : '')}))));
+
+
+// carrossel de destaques
+const tr = $('track'), nS = tr.children.length;
+const hIdx = () => Math.round(tr.scrollLeft / tr.clientWidth);
+const hGo = i => tr.scrollTo({left: ((i % nS) + nS) % nS * tr.clientWidth});
+tr.addEventListener('scroll', () => { const i = hIdx(); document.querySelectorAll('#hdots button').forEach((d,k) => d.setAttribute('aria-current', k === i)); }, {passive:true});
+$('hPrev').addEventListener('click', () => { hGo(hIdx() - 1); hold(); });
+$('hNext').addEventListener('click', () => { hGo(hIdx() + 1); hold(); });
+$('hdots').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) { hGo(Number(b.dataset.h)); hold(); } });
+tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') hGo(hIdx()+1); if (e.key === 'ArrowLeft') hGo(hIdx()-1); });
+tr.tabIndex = 0;
+tr.addEventListener('click', e => {
+  const b = e.target.closest('.sbtn'); if (!b) return;
+  if (b.dataset.open) return openProd(b.dataset.open);
+  setCat(b.dataset.cat); $('catalogo').scrollIntoView({behavior:'smooth'});
+});
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches, until = 0;
+const hold = () => { until = Date.now() + 12000; };
+['pointerdown','touchstart','focusin','mouseenter'].forEach(ev => $('inicio').addEventListener(ev, hold, {passive:true}));
+setInterval(() => { if (!paused && Date.now() > until && !document.hidden && tr.getBoundingClientRect().bottom > 0) hGo(hIdx() + 1); }, 5500);
+
+render(); renderBag(); fromHash();
+}
+</script>
+</body>
+</html>
